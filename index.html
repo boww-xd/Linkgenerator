@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AS Gamer - Download Generator</title>
+        <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        /* ================================================
+           RESET & VARIABEL GLOBAL
+           ================================================ */
+        :root {
+            --bg: #f5f5f7;
+            --card: #ffffff;
+            --card-border: #e5e7eb;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-light: #eff6ff;
+            --red: #ef4444;
+            --green: #22c55e;
+            --text: #111827;
+            --text-sec: #6b7280;
+            --text-muted: #9ca3af;
+            --input-bg: #ffffff;
+            --input-border: #d1d5db;
+            --radius: 16px;
+            --radius-sm: 12px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.07);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ================================================
+           SEMBUNYIKAN DEKORASI BACKGROUND
+           ================================================ */
+        .bg-orb, .bg-grid {
+            display: none;
+        }
+
+        /* ================================================
+           CONTAINER UTAMA
+           ================================================ */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 48px 20px 32px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ================================================
+           HEADER / LOGO
+           ================================================ */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+            animation: fadeSlideDown 0.35s ease;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .logo .material-icons-round {
+            font-size: 30px;
+            color: var(--accent);
+        }
+
+        .logo-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.3px;
+            color: var(--text);
+        }
+
+        .subtitle {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* ================================================
+           CARD
+           ================================================ */
+        .card {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-md);
+            animation: fadeSlideUp 0.35s ease 0.08s both;
+        }
+
+        /* ================================================
+           FORM GROUP
+           ================================================ */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper .material-icons-round {
+            position: absolute;
+            left: 14px;
+            font-size: 20px;
+            color: var(--text-muted);
+            transition: color 0.2s;
+            pointer-events: none;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-wrapper input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .input-wrapper:focus-within .material-icons-round {
+            color: var(--accent);
+        }
+
+        /* ================================================
+           UPLOAD ZONE
+           ================================================ */
+        .upload-zone {
+            position: relative;
+            border: 2px dashed var(--input-border);
+            border-radius: var(--radius-sm);
+            background: var(--input-bg);
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            overflow: hidden;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .upload-content {
+            text-align: center;
+            padding: 24px 16px;
+        }
+
+        .upload-content .material-icons-round {
+            font-size: 36px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .upload-content p {
+            font-size: 0.88rem;
+            color: var(--text-sec);
+            margin-bottom: 4px;
+        }
+
+        .upload-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .upload-preview {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .upload-preview img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--red);
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.15s, background 0.15s;
+        }
+
+        .remove-btn:hover {
+            background: #dc2626;
+        }
+
+        .remove-btn:active {
+            transform: scale(0.9);
+        }
+
+        .remove-btn .material-icons-round {
+            font-size: 16px;
+        }
+
+        .upload-loading {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .upload-loading.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 28px;
+            height: 28px;
+            border: 3px solid var(--input-border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ================================================
+           TOMBOL GENERATE
+           ================================================ */
+        .btn-generate {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: var(--accent);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            margin-top: 4px;
+        }
+
+        .btn-generate:hover {
+            background: var(--accent-hover);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-generate:active {
+            transform: scale(0.98);
+        }
+
+        .btn-generate:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-generate .material-icons-round {
+            font-size: 20px;
+        }
+
+        .btn-generate::after {
+            display: none;
+        }
+
+        /* ================================================
+           RIPPLE EFFECT
+           ================================================ */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(0);
+            animation: rippleAnim 0.5s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes rippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ================================================
+           TOAST NOTIFICATION
+           ================================================ */
+        .toast {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            padding: 12px 20px;
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            z-index: 9999;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-lg);
+            background: #ffffff;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.error {
+            color: var(--red);
+            border-left: 3px solid var(--red);
+        }
+
+        .toast.success {
+            color: var(--green);
+            border-left: 3px solid var(--green);
+        }
+
+        /* ================================================
+           FOOTER
+           ================================================ */
+        .footer {
+            margin-top: auto;
+            padding-top: 32px;
+            text-align: center;
+            animation: fadeSlideUp 0.35s ease 0.16s both;
+        }
+
+        .footer p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ================================================
+           ANIMASI MASUK
+           ================================================ */
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================================================
+           PREFERENSI REDUCED MOTION
+           ================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ================================================
+           RESPONSIVE
+           ================================================ */
+        @media (max-width: 360px) {
+            .container {
+                padding: 32px 14px 24px;
+            }
+            .card {
+                padding: 22px 18px;
+            }
+            .logo-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background animasi -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Konten utama -->
+    <main class="container">
+
+        <!-- Header & Logo -->
+        <header class="header">
+            <div class="logo">
+                <span class="material-icons-round">sports_esports</span>
+                <span class="logo-text">AS GAMER</span>
+            </div>
+            <p class="subtitle">Download Link Generator</p>
+        </header>
+
+        <!-- Card formulir -->
+        <div class="card">
+
+            <!-- Input judul -->
+            <div class="form-group">
+                <label for="gameTitle">Judul</label>
+                <div class="input-wrapper">
+                    <input type="text" id="gameTitle" placeholder="Masukkan judul..." autocomplete="off">
+                    <span class="material-icons-round">title</span>
+                </div>
+            </div>
+
+            <!-- Input link MediaFire -->
+            <div class="form-group">
+                <label for="mediafireLink">Link MediaFire</label>
+                <div class="input-wrapper">
+                    <input type="url" id="mediafireLink" placeholder="https://www.mediafire.com/..." autocomplete="off">
+                    <span class="material-icons-round">link</span>
+                </div>
+            </div>
+
+            <!-- Upload thumbnail -->
+            <div class="form-group">
+                <label>Upload Thumbnail</label>
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="thumbnailInput" accept="image/*" hidden>
+                    <!-- Tampilan awal: ajak upload -->
+                    <div class="upload-content" id="uploadContent">
+                        <span class="material-icons-round">cloud_upload</span>
+                        <p>Ketuk untuk memilih gambar</p>
+                        <span class="upload-hint">JPG, PNG, WebP</span>
+                    </div>
+                    <!-- Tampilan setelah gambar dipilih -->
+                    <div class="upload-preview" id="uploadPreview" style="display:none;">
+                        <img id="previewImg" src="" alt="Preview thumbnail">
+                        <button class="remove-btn" id="removeBtn" type="button" aria-label="Hapus gambar">
+                            <span class="material-icons-round">close</span>
+                        </button>
+                    </div>
+                    <!-- Loading saat kompres -->
+                    <div class="upload-loading" id="uploadLoading">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol generate -->
+            <button class="btn-generate" id="generateBtn" type="button">
+                <span class="material-icons-round">auto_awesome</span>
+                <span id="btnText">Generate HTML</span>
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>BowwXD</p>
+        </footer>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        /* ================================================
+           VARIABEL GLOBAL
+           ================================================ */
+        var thumbnailData = ''; // Menyimpan base64 gambar yang sudah dikompres
+        var toastTimer = null;
+
+        /* ================================================
+           REFERENSI ELEMEN DOM
+           ================================================ */
+        var uploadZone = document.getElementById('uploadZone');
+        var thumbnailInput = document.getElementById('thumbnailInput');
+        var uploadContent = document.getElementById('uploadContent');
+        var uploadPreview = document.getElementById('uploadPreview');
+        var previewImg = document.getElementById('previewImg');
+        var removeBtn = document.getElementById('removeBtn');
+        var uploadLoading = document.getElementById('uploadLoading');
+        var generateBtn = document.getElementById('generateBtn');
+        var btnText = document.getElementById('btnText');
+        var toastEl = document.getElementById('toast');
+
+        /* ================================================
+           UPLOAD ZONE - Klik untuk buka galeri
+           ================================================ */
+        uploadZone.addEventListener('click', function(e) {
+            // Jangan trigger jika klik tombol hapus
+            if (e.target.closest('.remove-btn')) return;
+            thumbnailInput.click();
+        });
+
+        /* ================================================
+           UPLOAD ZONE - Drag & drop (untuk desktop)
+           ================================================ */
+        uploadZone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', function() {
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            var files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type.startsWith('image/')) {
+                handleImageFile(files[0]);
+            }
+        });
+
+        /* ================================================
+           INPUT FILE CHANGE - Saat gambar dipilih
+           ================================================ */
+        thumbnailInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                handleImageFile(this.files[0]);
+            }
+        });
+
+        /* ================================================
+           PROSES GAMBAR - Kompres & konversi ke base64
+           ================================================ */
+        function handleImageFile(file) {
+            // Tampilkan loading
+            uploadLoading.classList.add('active');
+            uploadContent.style.display = 'none';
+            uploadPreview.style.display = 'none';
+
+            compressImage(file, function(dataUrl) {
+                thumbnailData = dataUrl;
+                previewImg.src = dataUrl;
+                uploadLoading.classList.remove('active');
+                uploadPreview.style.display = 'flex';
+            });
+        }
+
+        /* ================================================
+           KOMPRESI GAMBAR - Max 800px, JPEG quality 0.82
+           ================================================ */
+        function compressImage(file, callback) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var img = new Image();
+                img.onload = function() {
+                    var canvas = document.createElement('canvas');
+                    var maxW = 800;
+                    var maxH = 800;
+                    var w = img.width;
+                    var h = img.height;
+
+                    // Skala proporsional
+                    if (w > maxW) { h = h * maxW / w; w = maxW; }
+                    if (h > maxH) { w = w * maxH / h; h = maxH; }
+
+                    canvas.width = Math.round(w);
+                    canvas.height = Math.round(h);
+
+                    var ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    callback(canvas.toDataURL('image/jpeg', 0.82));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* ================================================
+           TOMBOL HAPUS GAMBAR
+           ================================================ */
+        removeBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            thumbnailData = '';
+            thumbnailInput.value = '';
+            uploadPreview.style.display = 'none';
+            uploadContent.style.display = 'block';
+        });
+
+        /* ================================================
+           RIPPLE EFFECT - Untuk semua tombol
+           ================================================ */
+        document.addEventListener('click', function(e) {
+            var btn = e.target.closest('.btn-generate, .remove-btn');
+            if (!btn) return;
+
+            var existing = btn.querySelector('.ripple');
+            if (existing) existing.remove();
+
+            var circle = document.createElement('span');
+            var diameter = Math.max(btn.clientWidth, btn.clientHeight);
+            var radius = diameter / 2;
+            var rect = btn.getBoundingClientRect();
+
+            circle.style.width = circle.style.height = diameter + 'px';
+            circle.style.left = (e.clientX - rect.left - radius) + 'px';
+            circle.style.top = (e.clientY - rect.top - radius) + 'px';
+            circle.classList.add('ripple');
+
+            btn.appendChild(circle);
+            setTimeout(function() { circle.remove(); }, 600);
+        });
+
+        /* ================================================
+           TOAST NOTIFICATION
+           ================================================ */
+        function showToast(message, type) {
+            if (toastTimer) clearTimeout(toastTimer);
+            toastEl.textContent = message;
+            toastEl.className = 'toast ' + type;
+            // Trigger reflow agar transisi berjalan
+            void toastEl.offsetWidth;
+            toastEl.classList.add('show');
+            toastTimer = setTimeout(function() {
+                toastEl.classList.remove('show');
+            }, 3000);
+        }
+
+        /* ================================================
+           TOMBOL GENERATE - Validasi & proses
+           ================================================ */
+        generateBtn.addEventListener('click', function() {
+            var title = document.getElementById('gameTitle').value.trim();
+            var link = document.getElementById('mediafireLink').value.trim();
+
+            // Validasi input
+            if (!title) {
+                showToast('Judul game harus diisi', 'error');
+                document.getElementById('gameTitle').focus();
+                return;
+            }
+            if (!link) {
+                showToast('Link MediaFire harus diisi', 'error');
+                document.getElementById('mediafireLink').focus();
+                return;
+            }
+            if (!thumbnailData) {
+                showToast('Thumbnail harus diupload', 'error');
+                return;
+            }
+
+            // Tampilkan state loading
+            generateBtn.disabled = true;
+            btnText.textContent = 'Generating...';
+
+            // Sedikit delay agar animasi terlihat
+            setTimeout(function() {
+                try {
+                    // Ambil template dan ganti placeholder
+                    var html = getTemplate();
+                    html = html.replace(/\{\{TITLE\}\}/g, escapeHtml(title));
+                    html = html.replace(/\{\{MEDIAFIRE\}\}/g, escapeHtml(link));
+                    html = html.replace(/\{\{THUMBNAIL\}\}/g, thumbnailData);
+
+                    // Unduh file
+                    downloadFile(html, 'index.html', 'text/html');
+
+                    showToast('HTML berhasil di-generate!', 'success');
+                } catch (err) {
+                    showToast('Gagal generate: ' + err.message, 'error');
+                }
+
+                // Kembalikan state tombol
+                generateBtn.disabled = false;
+                btnText.textContent = 'Generate HTML';
+            }, 600);
+        });
+
+        /* ================================================
+           ESCAPE HTML - Cegah XSS di output
+           ================================================ */
+        function escapeHtml(str) {
+            var div = document.createElement('div');
+            div.appendChild(document.createTextNode(str));
+            return div.innerHTML;
+        }
+
+        /* ================================================
+           DOWNLOAD FILE - Membuat blob & trigger download
+           ================================================ */
+        function downloadFile(content, filename, mimeType) {
+            var blob = new Blob([content], { type: mimeType });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+        }
+
+        /* ================================================
+           TEMPLATE HTML - Landing page yang akan di-generate
+           Semua CSS & JS inline, siap upload ke Vercel.
+           Placeholder: {{TITLE}}, {{MEDIAFIRE}}, {{THUMBNAIL}}
+           ================================================ */
+        function getTemplate() {
+            return '<!DOCTYPE html>\n' +
+'<html lang="id">\n' +
+'<head>\n' +
+'<meta charset="UTF-8">\n' +
+'<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">\n' +
+'<title>{{TITLE}} - Download</title>\n' +
+'<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n' +
+'<style>\n' +
+'/* === RESET & VARIABEL === */\n' +
+':root {\n' +
+'  --bg: #f5f5f7;\n' +
+'  --card: #ffffff;\n' +
+'  --card-border: #e5e7eb;\n' +
+'  --accent: #2563eb;\n' +
+'  --accent-light: #eff6ff;\n' +
+'  --red: #ef4444;\n' +
+'  --green: #22c55e;\n' +
+'  --text: #111827;\n' +
+'  --text-sec: #6b7280;\n' +
+'  --text-muted: #9ca3af;\n' +
+'  --radius: 16px;\n' +
+'}\n' +
+'*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}\n' +
+'html{font-size:16px;-webkit-tap-highlight-color:transparent;}\n' +
+'body{\n' +
+'  font-family:"Inter",sans-serif;\n' +
+'  background:var(--bg);\n' +
+'  color:var(--text);\n' +
+'  min-height:100vh;\n' +
+'  overflow-x:hidden;\n' +
+'  display:flex;\n' +
+'  align-items:center;\n' +
+'  justify-content:center;\n' +
+'  padding:24px 16px;\n' +
+'}\n' +
+'\n' +
+'/* === BACKGROUND === */\n' +
+'.bg-layer,.bg-orb,.bg-grid{display:none;}\n' +
+'\n' +
+'/* === KONTAINER UTAMA === */\n' +
+'.main-card{\n' +
+'  position:relative;\n' +
+'  z-index:1;\n' +
+'  width:100%;\n' +
+'  max-width:440px;\n' +
+'  background:var(--card);\n' +
+'  border:1px solid var(--card-border);\n' +
+'  border-radius:var(--radius);\n' +
+'  padding:0;\n' +
+'  overflow:hidden;\n' +
+'  box-shadow:0 4px 16px rgba(0,0,0,0.08),0 1px 3px rgba(0,0,0,0.04);\n' +
+'  animation:cardIn 0.4s ease;\n' +
+'}\n' +
+'@keyframes cardIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}\n' +
+'\n' +
+'/* === THUMBNAIL === */\n' +
+'.thumbnail-wrap{\n' +
+'  position:relative;\n' +
+'  width:100%;\n' +
+'  aspect-ratio:16/9;\n' +
+'  overflow:hidden;\n' +
+'  background:#f3f4f6;\n' +
+'}\n' +
+'.thumbnail-wrap img{\n' +
+'  width:100%;\n' +
+'  height:100%;\n' +
+'  object-fit:cover;\n' +
+'  display:block;\n' +
+'}\n' +
+'.thumbnail-wrap::after{\n' +
+'  content:"";\n' +
+'  position:absolute;\n' +
+'  bottom:0;left:0;right:0;\n' +
+'  height:40%;\n' +
+'  background:linear-gradient(to top,#ffffff,transparent);\n' +
+'  pointer-events:none;\n' +
+'}\n' +
+'\n' +
+'/* === KONTEN CARD === */\n' +
+'.card-body{padding:20px 24px 28px;}\n' +
+'\n' +
+'/* === JUDUL === */\n' +
+'.judul-title{\n' +
+'  font-family:"Inter",sans-serif;\n' +
+'  font-weight:700;\n' +
+'  font-size:1.25rem;\n' +
+'  line-height:1.4;\n' +
+'  margin-bottom:20px;\n' +
+'  color:var(--text);\n' +
+'}\n' +
+'\n' +
+'/* === INFO CARD === */\n' +
+'.info-card{\n' +
+'  background:#f9fafb;\n' +
+'  border:1px solid var(--card-border);\n' +
+'  border-radius:12px;\n' +
+'  padding:14px 16px;\n' +
+'  margin-bottom:24px;\n' +
+'  display:grid;\n' +
+'  grid-template-columns:1fr 1fr;\n' +
+'  gap:12px;\n' +
+'}\n' +
+'.info-item{\n' +
+'  display:flex;\n' +
+'  flex-direction:column;\n' +
+'  gap:3px;\n' +
+'}\n' +
+'.info-label{\n' +
+'  font-size:0.7rem;\n' +
+'  text-transform:uppercase;\n' +
+'  letter-spacing:0.8px;\n' +
+'  color:var(--text-muted);\n' +
+'  font-weight:600;\n' +
+'}\n' +
+'.info-value{\n' +
+'  font-size:0.88rem;\n' +
+'  font-weight:600;\n' +
+'  color:var(--text-sec);\n' +
+'}\n' +
+'\n' +
+'/* === AREA TOMBOL === */\n' +
+'.action-area{\n' +
+'  display:flex;\n' +
+'  flex-direction:column;\n' +
+'  align-items:center;\n' +
+'  gap:20px;\n' +
+'}\n' +
+'\n' +
+'/* === TOMBOL SUBSCRIBE === */\n' +
+'.btn-subscribe{\n' +
+'  width:100%;\n' +
+'  padding:14px 20px;\n' +
+'  border:none;\n' +
+'  border-radius:12px;\n' +
+'  background:var(--red);\n' +
+'  color:#fff;\n' +
+'  font-family:"Inter",sans-serif;\n' +
+'  font-size:0.9rem;\n' +
+'  font-weight:600;\n' +
+'  cursor:pointer;\n' +
+'  position:relative;\n' +
+'  overflow:hidden;\n' +
+'  display:flex;\n' +
+'  align-items:center;\n' +
+'  justify-content:center;\n' +
+'  gap:8px;\n' +
+'  transition:background 0.2s,transform 0.15s;\n' +
+'}\n' +
+'.btn-subscribe:hover:not(:disabled){background:#dc2626;}\n' +
+'.btn-subscribe:active:not(:disabled){transform:scale(0.98);}\n' +
+'.btn-subscribe:disabled{opacity:0.6;cursor:default;}\n' +
+'.btn-subscribe::after{display:none;}\n' +
+'.btn-subscribe.hidden{display:none;}\n' +
+'\n' +
+'/* === COUNTDOWN SECTION === */\n' +
+'.countdown-section{\n' +
+'  display:none;\n' +
+'  flex-direction:column;\n' +
+'  align-items:center;\n' +
+'  gap:12px;\n' +
+'  animation:fadeIn 0.35s ease;\n' +
+'}\n' +
+'.countdown-section.active{display:flex;}\n' +
+'.countdown-label{\n' +
+'  font-size:0.85rem;\n' +
+'  color:var(--text-sec);\n' +
+'  font-weight:500;\n' +
+'}\n' +
+'.countdown-svg{\n' +
+'  width:110px;\n' +
+'  height:110px;\n' +
+'}\n' +
+'.countdown-circle-bg{\n' +
+'  fill:none;\n' +
+'  stroke:#f3f4f6;\n' +
+'  stroke-width:5;\n' +
+'}\n' +
+'.countdown-circle-fg{\n' +
+'  fill:none;\n' +
+'  stroke:var(--accent);\n' +
+'  stroke-width:5;\n' +
+'  stroke-linecap:round;\n' +
+'  transition:stroke 0.3s;\n' +
+'}\n' +
+'.countdown-number{\n' +
+'  fill:var(--text);\n' +
+'  font-family:"Inter",sans-serif;\n' +
+'  font-size:26px;\n' +
+'  font-weight:700;\n' +
+'  text-anchor:middle;\n' +
+'  dominant-baseline:central;\n' +
+'}\n' +
+'\n' +
+'/* === CHECKMARK SECTION === */\n' +
+'.check-section{\n' +
+'  display:none;\n' +
+'  flex-direction:column;\n' +
+'  align-items:center;\n' +
+'  gap:12px;\n' +
+'  animation:fadeIn 0.35s ease;\n' +
+'}\n' +
+'.check-section.active{display:flex;}\n' +
+'.check-svg{\n' +
+'  width:72px;\n' +
+'  height:72px;\n' +
+'}\n' +
+'.check-circle{fill:none;stroke:var(--green);stroke-width:3;stroke-dasharray:226.19;stroke-dashoffset:226.19;}\n' +
+'.check-circle.animate{animation:drawCircle 0.5s ease forwards;}\n' +
+'.check-mark{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;}\n' +
+'.check-mark.animate{animation:drawCheck 0.35s ease 0.45s forwards;}\n' +
+'@keyframes drawCircle{to{stroke-dashoffset:0;}}\n' +
+'@keyframes drawCheck{to{stroke-dashoffset:0;}}\n' +
+'.thank-text{\n' +
+'  font-size:0.88rem;\n' +
+'  color:var(--green);\n' +
+'  font-weight:600;\n' +
+'  text-align:center;\n' +
+'}\n' +
+'\n' +
+'/* === TOMBOL DOWNLOAD === */\n' +
+'.btn-download{\n' +
+'  width:100%;\n' +
+'  padding:14px 20px;\n' +
+'  border:none;\n' +
+'  border-radius:12px;\n' +
+'  background:var(--green);\n' +
+'  color:#fff;\n' +
+'  font-family:"Inter",sans-serif;\n' +
+'  font-size:0.9rem;\n' +
+'  font-weight:600;\n' +
+'  cursor:pointer;\n' +
+'  position:relative;\n' +
+'  overflow:hidden;\n' +
+'  display:none;\n' +
+'  align-items:center;\n' +
+'  justify-content:center;\n' +
+'  gap:8px;\n' +
+'  transition:background 0.2s,transform 0.15s;\n' +
+'  text-decoration:none;\n' +
+'  animation:fadeIn 0.35s ease;\n' +
+'}\n' +
+'.btn-download.visible{display:flex;}\n' +
+'.btn-download:hover{background:#16a34a;}\n' +
+'.btn-download:active{transform:scale(0.98);}\n' +
+'.btn-download::after{display:none;}\n' +
+'\n' +
+'/* === SOCIAL LINKS === */\n' +
+'.social-row{\n' +
+'  display:flex;\n' +
+'  align-items:center;\n' +
+'  justify-content:center;\n' +
+'  gap:12px;\n' +
+'  margin-top:8px;\n' +
+'  opacity:0;\n' +
+'  transform:translateY(8px);\n' +
+'  transition:opacity 0.4s,transform 0.4s;\n' +
+'}\n' +
+'.social-row.visible{opacity:1;transform:translateY(0);}\n' +
+'.social-link{\n' +
+'  display:flex;\n' +
+'  align-items:center;\n' +
+'  gap:6px;\n' +
+'  padding:8px 16px;\n' +
+'  border-radius:24px;\n' +
+'  background:#f9fafb;\n' +
+'  border:1px solid var(--card-border);\n' +
+'  color:var(--text-sec);\n' +
+'  text-decoration:none;\n' +
+'  font-size:0.78rem;\n' +
+'  font-weight:500;\n' +
+'  transition:background 0.2s,color 0.2s,border-color 0.2s;\n' +
+'}\n' +
+'.social-link:hover{background:#f3f4f6;color:var(--text);border-color:#d1d5db;}\n' +
+'.social-link svg{width:16px;height:16px;fill:currentColor;}\n' +
+'\n' +
+'/* === ANIMASI UMUM === */\n' +
+'@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}\n' +
+'\n' +
+'/* === RIPPLE === */\n' +
+'.ripple-effect{position:absolute;border-radius:50%;background:rgba(255,255,255,0.25);transform:scale(0);animation:rippleGo 0.5s ease-out;pointer-events:none;}\n' +
+'@keyframes rippleGo{to{transform:scale(4);opacity:0;}}\n' +
+'\n' +
+'/* === REDUCED MOTION === */\n' +
+'@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}\n' +
+'\n' +
+'/* === RESPONSIVE === */\n' +
+'@media(max-width:380px){\n' +
+'  .card-body{padding:16px 18px 24px;}\n' +
+'  .game-title{font-size:1.1rem;}\n' +
+'  .info-card{padding:12px 14px;gap:10px;}\n' +
+'}\n' +
+'</style>\n' +
+'</head>\n' +
+'<body>\n' +
+'\n' +
+'<!-- Background -->\n' +
+'<div class="bg-layer">\n' +
+'  <div class="bg-orb bg-orb-1"></div>\n' +
+'  <div class="bg-orb bg-orb-2"></div>\n' +
+'  <div class="bg-orb bg-orb-3"></div>\n' +
+'</div>\n' +
+'<div class="bg-grid"></div>\n' +
+'\n' +
+'<!-- Card Utama -->\n' +
+'<div class="main-card">\n' +
+'\n' +
+'  <!-- Thumbnail -->\n' +
+'  <div class="thumbnail-wrap">\n' +
+'    <img src="{{THUMBNAIL}}" alt="{{TITLE}}">\n' +
+'  </div>\n' +
+'\n' +
+'  <div class="card-body">\n' +
+'\n' +
+'    <!-- Judul -->\n' +
+'    <h1 class="game-title">{{TITLE}}</h1>\n' +
+'\n' +
+'    <!-- Info Card -->\n' +
+'    <div class="info-card">\n' +
+'      <div class="info-item">\n' +
+'        <span class="info-label">Platform</span>\n' +
+'        <span class="info-value">Android</span>\n' +
+'      </div>\n' +
+'      <div class="info-item">\n' +
+'        <span class="info-label">Format</span>\n' +
+'        <span class="info-value">APK + OBB</span>\n' +
+'      </div>\n' +
+'      <div class="info-item">\n' +
+'        <span class="info-label">Versi</span>\n' +
+'        <span class="info-value">v1.0</span>\n' +
+'      </div>\n' +
+'      <div class="info-item">\n' +
+'        <span class="info-label">Status</span>\n' +
+'        <span class="info-value" style="color:var(--green);">Ready</span>\n' +
+'      </div>\n' +
+'    </div>\n' +
+'\n' +
+'    <!-- Area Aksi -->\n' +
+'    <div class="action-area">\n' +
+'\n' +
+'      <!-- Tombol Subscribe -->\n' +
+'      <button class="btn-subscribe" id="btnSubscribe" type="button">\n' +
+'        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81z" fill="#fff"/><path d="M9.75 15.02l6.26-3.02-6.26-3.02v6.04z" fill="#ff2d55"/></svg>\n' +
+'        Subscribe YouTube\n' +
+'      </button>\n' +
+'\n' +
+'      <!-- Countdown -->\n' +
+'      <div class="countdown-section" id="countdownSection">\n' +
+'        <span class="countdown-label">Menunggu...</span>\n' +
+'        <svg class="countdown-svg" viewBox="0 0 120 120">\n' +
+'          <circle class="countdown-circle-bg" cx="60" cy="60" r="54"/>\n' +
+'          <circle class="countdown-circle-fg" id="countdownCircle" cx="60" cy="60" r="54" transform="rotate(-90 60 60)"/>\n' +
+'          <text class="countdown-number" id="countdownNumber" x="60" y="60">20</text>\n' +
+'        </svg>\n' +
+'      </div>\n' +
+'\n' +
+'      <!-- Checkmark -->\n' +
+'      <div class="check-section" id="checkSection">\n' +
+'        <svg class="check-svg" viewBox="0 0 80 80">\n' +
+'          <circle class="check-circle" id="checkCircle" cx="40" cy="40" r="36"/>\n' +
+'          <path class="check-mark" id="checkMark" d="M24 42 L35 53 L56 30"/>\n' +
+'        </svg>\n' +
+'        <p class="thank-text">Terima kasih sudah mendukung.</p>\n' +
+'      </div>\n' +
+'\n' +
+'      <!-- Tombol Download -->\n' +
+'      <a class="btn-download" id="btnDownload" href="{{MEDIAFIRE}}" target="_blank" rel="noopener">\n' +
+'        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>\n' +
+'        Download MediaFire\n' +
+'      </a>\n' +
+'\n' +
+'      <!-- Social Links -->\n' +
+'      <div class="social-row" id="socialRow">\n' +
+'        <a class="social-link" id="linkInstagram" href="#" target="_blank" rel="noopener">\n' +
+'          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>\n' +
+'          Instagram\n' +
+'        </a>\n' +
+'        <a class="social-link" id="linkTiktok" href="#" target="_blank" rel="noopener">\n' +
+'          <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1 0-5.78 2.92 2.92 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 15.57 6.33 6.33 0 0 0 9.37 22a6.33 6.33 0 0 0 6.33-6.33V8.56a8.2 8.2 0 0 0 4.06 1.07V6.22a4.85 4.85 0 0 1-.17.47z"/></svg>\n' +
+'          TikTok\n' +
+'        </a>\n' +
+'      </div>\n' +
+'\n' +
+'    </div>\n' +
+'  </div>\n' +
+'</div>\n' +
+'\n' +
+'<script>\n' +
+'/* ==============================================\n' +
+'   KONFIGURASI - Ganti link di bawah ini sesuai kebutuhan\n' +
+'   ============================================== */\n' +
+'var YOUTUBE_LINK = "https://www.youtube.com/@BowwXD";\n' +
+'var INSTAGRAM_LINK = "https://www.instagram.com/ahmdsofyn_20?igsh=MXQzdnN4MGhuM21oMw==";\n' +
+'var TIKTOK_LINK = "https://www.tiktok.com/@ahmdsofynnn?_r=1&_t=ZS-97uC8goBgai";\n' +
+'\n' +
+'/* Pasang link sosial media */\n' +
+'var elIg = document.getElementById("linkInstagram");\n' +
+'var elTt = document.getElementById("linkTiktok");\n' +
+'if (INSTAGRAM_LINK) elIg.href = INSTAGRAM_LINK;\n' +
+'if (TIKTOK_LINK) elTt.href = TIKTOK_LINK;\n' +
+'\n' +
+'/* Referensi elemen */\n' +
+'var btnSub = document.getElementById("btnSubscribe");\n' +
+'var cdSection = document.getElementById("countdownSection");\n' +
+'var cdCircle = document.getElementById("countdownCircle");\n' +
+'var cdNumber = document.getElementById("countdownNumber");\n' +
+'var chkSection = document.getElementById("checkSection");\n' +
+'var chkCircle = document.getElementById("checkCircle");\n' +
+'var chkMark = document.getElementById("checkMark");\n' +
+'var btnDl = document.getElementById("btnDownload");\n' +
+'var socialRow = document.getElementById("socialRow");\n' +
+'\n' +
+'/* Hitung keliling lingkaran (r=54) */\n' +
+'var CIRCUMFERENCE = 2 * Math.PI * 54;\n' +
+'cdCircle.style.strokeDasharray = CIRCUMFERENCE;\n' +
+'cdCircle.style.strokeDashoffset = "0";\n' +
+'\n' +
+'/* Total detik countdown */\n' +
+'var TOTAL_SECONDS = 20;\n' +
+'\n' +
+'/* ==============================================\n' +
+'   KLIK SUBSCRIBE - Buka YouTube + mulai countdown\n' +
+'   ============================================== */\n' +
+'btnSub.addEventListener("click", function(e) {\n' +
+'  /* Ripple effect */\n' +
+'  createRipple(e, this);\n' +
+'\n' +
+'  /* Buka YouTube di tab baru */\n' +
+'  window.open(YOUTUBE_LINK, "_blank");\n' +
+'\n' +
+'  /* Ubah tombol jadi disabled */\n' +
+'  this.disabled = true;\n' +
+'  this.textContent = "Menunggu...";\n' +
+'\n' +
+'  /* Sembunyikan tombol subscribe */\n' +
+'  setTimeout(function() {\n' +
+'    btnSub.classList.add("hidden");\n' +
+'    /* Tampilkan countdown */\n' +
+'    cdSection.classList.add("active");\n' +
+'    startCountdown();\n' +
+'  }, 400);\n' +
+'});\n' +
+'\n' +
+'/* ==============================================\n' +
+'   COUNTDOWN - Animasi lingkaran + angka menurun\n' +
+'   ============================================== */\n' +
+'function startCountdown() {\n' +
+'  var startTime = Date.now();\n' +
+'\n' +
+'  function tick() {\n' +
+'    var elapsed = (Date.now() - startTime) / 1000;\n' +
+'    var remaining = Math.max(0, TOTAL_SECONDS - elapsed);\n' +
+'    var progress = remaining / TOTAL_SECONDS;\n' +
+'\n' +
+'    /* Update stroke offset: dari 0 (penuh) ke CIRCUMFERENCE (kosong) */\n' +
+'    cdCircle.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);\n' +
+'\n' +
+'    /* Update angka */\n' +
+'    cdNumber.textContent = Math.ceil(remaining);\n' +
+'\n' +
+'    /* Ubah warna di 5 detik terakhir */\n' +
+'    if (remaining <= 5) {\n' +
+'      cdCircle.style.stroke = "#00e676";\n' +
+'    }\n' +
+'\n' +
+'    if (remaining > 0) {\n' +
+'      requestAnimationFrame(tick);\n' +
+'    } else {\n' +
+'      onCountdownDone();\n' +
+'    }\n' +
+'  }\n' +
+'\n' +
+'  requestAnimationFrame(tick);\n' +
+'}\n' +
+'\n' +
+'/* ==============================================\n' +
+'   SETELAH COUNTDOWN SELESAI\n' +
+'   ============================================== */\n' +
+'function onCountdownDone() {\n' +
+'  /* Sembunyikan countdown */\n' +
+'  cdSection.classList.remove("active");\n' +
+'\n' +
+'  /* Tampilkan checkmark */\n' +
+'  setTimeout(function() {\n' +
+'    chkSection.classList.add("active");\n' +
+'    chkCircle.classList.add("animate");\n' +
+'    chkMark.classList.add("animate");\n' +
+'    \n' +
+'    /* Tampilkan tombol download */\n' +
+'    setTimeout(function() {\n' +
+'      btnDl.classList.add("visible");\n' +
+'    }, 800);\n' +
+'\n' +
+'    /* Tampilkan social links */\n' +
+'    setTimeout(function() {\n' +
+'      socialRow.classList.add("visible");\n' +
+'    }, 1100);\n' +
+'  }, 300);\n' +
+'}\n' +
+'\n' +
+'/* ==============================================\n' +
+'   RIPPLE EFFECT - Untuk tombol subscribe\n' +
+'   ============================================== */\n' +
+'function createRipple(e, btn) {\n' +
+'  var existing = btn.querySelector(".ripple-effect");\n' +
+'  if (existing) existing.remove();\n' +
+'\n' +
+'  var circle = document.createElement("span");\n' +
+'  var diameter = Math.max(btn.clientWidth, btn.clientHeight);\n' +
+'  var radius = diameter / 2;\n' +
+'  var rect = btn.getBoundingClientRect();\n' +
+'\n' +
+'  circle.style.width = circle.style.height = diameter + "px";\n' +
+'  circle.style.left = (e.clientX - rect.left - radius) + "px";\n' +
+'  circle.style.top = (e.clientY - rect.top - radius) + "px";\n' +
+'  circle.classList.add("ripple-effect");\n' +
+'\n' +
+'  btn.appendChild(circle);\n' +
+'  setTimeout(function() { circle.remove(); }, 600);\n' +
+'}\n' +
+'<\/script>\n' +
+'</body>\n' +
+'</html>';
+        }
+    </script>
+        <script>
+        // Registrasi Service Worker untuk PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('Service Worker berhasil didaftarkan dengan scope:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Pendaftaran Service Worker gagal:', error);
+                    });
+            });
+        }
+    </script>
+    
+</body>
+</html>
